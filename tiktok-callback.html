@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Connecting… · Average vs Records</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap doc">
+  <h1>Connecting TikTok…</h1>
+  <p id="msg" class="muted">Handing the approval back to the Average vs Records Poster on this computer.</p>
+</main>
+<script>
+  // TikTok redirects here after approval with ?code=...&state=...
+  // Pass it straight to the poster's one-time listener on this computer (it never leaves the machine).
+  (function () {
+    var q = window.location.search;
+    var msg = document.getElementById('msg');
+    if (!q || q.indexOf('code=') < 0) {
+      msg.textContent = q.indexOf('error') >= 0 ? 'TikTok returned an error: ' + decodeURIComponent(q) : 'No approval code found. Start the connection again from the poster.';
+      return;
+    }
+    msg.textContent = 'Approved. Finishing on this computer…';
+    window.location.replace('http://localhost:8765/tiktok' + q);
+  })();
+</script>
+</body>
+</html>
